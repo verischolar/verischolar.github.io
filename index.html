@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#0b2527;color:#eaf6f1;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#a6f1d5;text-decoration:none}
+a:hover{color:#d4fbec}
+::selection{background:#a6f1d5;color:#0b2527}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#0b2527;overflow-x:hidden">
+
+  <nav style="position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,37,39,.82);border-bottom:1px solid rgba(166,241,213,.1)">
+    <div style="max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <a href="#top" style="display:flex;align-items:center;gap:12px">
+        <img src="assets/icon-128.png" alt="" style="width:34px;height:34px;border-radius:8px;display:block">
+        <span style="display:flex;flex-direction:column;line-height:1.1">
+          <span style="font-weight:600;letter-spacing:.42em;font-size:15px;color:#a6f1d5">VERITAS</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#a9c9c1">IMPACT LAB</span>
+        </span>
+      </a>
+      <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;font-size:14px">
+        <a href="#momentum" style="color:#c6dfd8">Momentum</a>
+        <a href="#vindex" style="color:#c6dfd8">V-index</a>
+        <a href="#independence" style="color:#c6dfd8">Independence</a>
+        <a href="#scholar" style="color:#c6dfd8">In Scholar</a>
+        <a href="#data" style="color:#c6dfd8">Data</a>
+        <a href="{{ privacyUrl }}" style="color:#c6dfd8">Privacy</a>
+        <a href="{{ installUrl }}" style="background:#a6f1d5;color:#0b2527;padding:9px 16px;border-radius:999px;font-weight:600" style-hover="background:#d4fbec">Add to Chrome · Beta</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" style="position:relative;background-image:linear-gradient(rgba(166,241,213,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(166,241,213,.045) 1px,transparent 1px);background-size:48px 48px;border-bottom:1px solid rgba(166,241,213,.1)">
+    <div style="max-width:1240px;margin:0 auto;padding:72px 24px 64px">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:#a9c9c1;text-transform:uppercase">
+        <span>Impact Laboratory</span><span style="color:#4f7c75">/</span><span>v0.12.2</span><span style="color:#4f7c75">/</span><span style="color:#f2c46d">Beta</span>
+      </div>
+      <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(64px,11.5vw,176px);line-height:.88;letter-spacing:-.02em;margin:28px 0 0;color:#f4fbf8">Beyond the <span style="font-style:italic;color:#a6f1d5">h-index.</span></h1>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;margin-top:40px;align-items:end">
+        <p style="margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#c6dfd8;max-width:560px;text-wrap:pretty">VERITAS — Impact Lab adds a research analytics dashboard to Google Scholar profiles and publication pages. Explore the evolution of scientific impact, not just cumulative citation totals.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start">
+          <a href="{{ installUrl }}" style="background:#a6f1d5;color:#0b2527;padding:15px 24px;border-radius:999px;font-weight:600;font-size:16px" style-hover="background:#d4fbec">Add to Chrome · Beta</a>
+          <a href="#momentum" style="border:1px solid rgba(166,241,213,.35);color:#eaf6f1;padding:15px 24px;border-radius:999px;font-weight:500;font-size:16px" style-hover="border-color:#a6f1d5;color:#a6f1d5">Try the instruments ↓</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="momentum" data-screen-label="Momentum" style="max-width:1240px;margin:0 auto;padding:96px 24px 40px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 48px;align-items:end;margin-bottom:36px">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#a6f1d5">01 — CITATION MOMENTUM INDEX</div>
+        <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.015em;margin:14px 0 0">Impact has a <span style="font-style:italic">shape.</span></h2>
+      </div>
+      <p style="margin:0;color:#c6dfd8;font-size:17px;line-height:1.6;max-width:520px;text-wrap:pretty">Drag any year. CMI compares the latest completed year with the preceding two completed years. Above 1 means activity above the prior two-year mean; below 1 means activity below it.</p>
+    </div>
+
+    <div style="background:#10363a;border:1px solid rgba(166,241,213,.16);border-radius:22px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+        <div style="padding:32px;border-right:1px solid rgba(166,241,213,.1);display:flex;flex-direction:column;gap:28px">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(72px,8vw,112px);line-height:.9;letter-spacing:-.04em;color:#a6f1d5">{{ cmiTxt }}</div>
+            <div style="font-weight:600;font-size:15px;margin-top:12px">VERITAS Citation Momentum Index</div>
+            <div style="color:#a9c9c1;font-size:13px;margin-top:2px">2025 vs mean of 2023–2024</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+            <div style="background:#153f42;border-radius:12px;padding:14px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:500">{{ velTxt }}</div>
+              <div style="font-size:12px;color:#c6dfd8;margin-top:4px">Annual velocity</div>
+              <div style="font-size:11px;color:#8fb3ab">2025 citations</div>
+            </div>
+            <div style="background:#153f42;border-radius:12px;padding:14px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:500">{{ growthTxt }}</div>
+              <div style="font-size:12px;color:#c6dfd8;margin-top:4px">Annual growth</div>
+              <div style="font-size:11px;color:#8fb3ab">2024 → 2025</div>
+            </div>
+            <div style="background:#153f42;border-radius:12px;padding:14px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:500">{{ accTxt }}</div>
+              <div style="font-size:12px;color:#c6dfd8;margin-top:4px">Annual accel.</div>
+              <div style="font-size:11px;color:#8fb3ab">citations/year²</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ presets }}" as="p" hint-placeholder-count="3">
+              <button onClick="{{ p.onClick }}" style="font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;border:1px solid rgba(166,241,213,.3);background:{{ p.bg }};color:{{ p.fg }}">{{ p.name }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="padding:32px 32px 24px;display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#a9c9c1">
+            <span style="display:flex;gap:16px;flex-wrap:wrap">
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#a6f1d5"></span>c<sub>t</sub> · latest year</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#9db4ee"></span>B<sub>t</sub> window</span>
+            </span>
+            <span style="font-family:'IBM Plex Mono',monospace;color:#f2c46d">↕ drag bars</span>
+          </div>
+          <div style="position:relative;height:300px;margin-top:22px">
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+              <div style="border-top:1px dashed rgba(166,241,213,.12)"></div>
+              <div style="border-top:1px dashed rgba(166,241,213,.12)"></div>
+              <div style="border-top:1px dashed rgba(166,241,213,.12)"></div>
+              <div style="border-top:1px solid rgba(166,241,213,.25)"></div>
+            </div>
+            <div ref="{{ mRef }}" style="position:absolute;inset:0;display:flex;gap:14px">
+              <sc-for list="{{ mBars }}" as="b" hint-placeholder-count="5">
+                <div onPointerDown="{{ b.onDown }}" style="flex:1;position:relative;cursor:ns-resize;touch-action:none;user-select:none">
+                  <div style="position:absolute;left:0;right:0;bottom:{{ b.labelBottom }};text-align:center;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;color:#eaf6f1;transition:{{ b.tr }}">{{ b.val }}</div>
+                  <div style="position:absolute;left:0;right:0;bottom:0;height:{{ b.h }};background:{{ b.color }};border-radius:8px 8px 2px 2px;transition:{{ b.tr }};display:flex;justify-content:center;padding-top:7px;box-sizing:border-box">
+                    <div style="width:28px;height:3px;border-radius:2px;background:rgba(11,37,39,.45)"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px">
+            <sc-for list="{{ mBars }}" as="b" hint-placeholder-count="5">
+              <div style="flex:1;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#a9c9c1">{{ b.year }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));border-top:1px solid rgba(166,241,213,.1)">
+        <div style="padding:26px 32px;border-right:1px solid rgba(166,241,213,.1)">
+          <div style="font-weight:600;font-size:14px">Acceleration spectrum</div>
+          <div style="font-size:12px;color:#a9c9c1;margin-top:2px">Change in annual citation velocity · citations/year²</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+            <sc-for list="{{ spectrum }}" as="s" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 64px;align-items:center;gap:12px">
+                <div>
+                  <div style="font-size:13px;font-weight:600">{{ s.label }}</div>
+                  <div style="font-size:11px;color:#8fb3ab">{{ s.sub }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;height:14px">
+                  <div style="display:flex;justify-content:flex-end"><div style="height:100%;width:{{ s.negW }};background:#c98bb0;border-radius:4px 0 0 4px;transition:{{ s.tr }}"></div></div>
+                  <div style="display:flex;border-left:1px solid rgba(166,241,213,.35)"><div style="height:100%;width:{{ s.posW }};background:#a6f1d5;border-radius:0 4px 4px 0;transition:{{ s.tr }}"></div></div>
+                </div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:right;color:#eaf6f1">{{ s.txt }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:26px 32px;display:flex;flex-direction:column;justify-content:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:clamp(13px,1.3vw,16px);color:#c6dfd8">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline"><span style="color:#9db4ee">B<sub>t</sub></span><span>= (c<sub>t−1</sub> + c<sub>t−2</sub>) / 2</span><span style="color:#4f7c75">=</span><span>({{ c1 }} + {{ c2 }}) / 2</span><span style="color:#4f7c75">=</span><span style="color:#9db4ee">{{ bTxt }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline"><span style="color:#a6f1d5">CMI<sub>t</sub></span><span>= (c<sub>t</sub> + 5) / (B<sub>t</sub> + 5)</span><span style="color:#4f7c75">=</span><span>({{ c0 }} + 5) / ({{ bTxt }} + 5)</span><span style="color:#4f7c75">=</span><span style="color:#a6f1d5;font-weight:600">{{ cmiTxt }}</span></div>
+          <div style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#8fb3ab;line-height:1.5;margin-top:4px">The constant 5 citations is an experimental smoothing choice, pulling low-count ratios toward 1 and avoiding division by zero. Self-normalized, not a comparison with other researchers. Synthetic data.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vindex" data-screen-label="V-index" style="max-width:1240px;margin:0 auto;padding:96px 24px 40px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 48px;align-items:end;margin-bottom:36px">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#a6f1d5">02 — VERITAS V-INDEX</div>
+        <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.015em;margin:14px 0 0">Citations per <span style="font-style:italic">year</span>, not per career.</h2>
+      </div>
+      <p style="margin:0;color:#c6dfd8;font-size:17px;line-height:1.6;max-width:520px;text-wrap:pretty">Sort eligible lifetime rates rᵢ in descending order. V is the largest rank k whose rate is at least k citations/year. Each bar is one paper; drag to change its rate.</p>
+    </div>
+
+    <div style="background:#10363a;border:1px solid rgba(166,241,213,.16);border-radius:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));overflow:hidden">
+      <div style="padding:32px;border-right:1px solid rgba(166,241,213,.1);display:flex;flex-direction:column;justify-content:space-between;gap:28px">
+        <div>
+          <div style="font-family:'Instrument Serif',serif;font-size:clamp(120px,14vw,200px);line-height:1.1;color:#a6f1d5">{{ vVal }}</div>
+          <div style="font-weight:600;font-size:15px;margin-top:4px">VERITAS V-index</div>
+          <div style="color:#a9c9c1;font-size:13px;margin-top:2px">Age-adjusted citation impact</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#c6dfd8">
+          <div><span style="color:#eaf6f1;font-weight:600">{{ vLine1 }}</span></div>
+          <div>{{ vLine2 }}</div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#c6dfd8;display:flex;flex-direction:column;gap:6px">
+          <div>V = max{ k : #{ i : rᵢ ≥ k } ≥ k }</div>
+          <div>rᵢ = Cᵢ / Tᵢ</div>
+        </div>
+      </div>
+      <div style="padding:32px 32px 24px;display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#a9c9c1">
+          <span style="display:flex;gap:16px;flex-wrap:wrap">
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#a6f1d5"></span>counted in V</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;border:2px solid #f2c46d;box-sizing:border-box"></span>rank k threshold</span>
+          </span>
+          <span style="font-family:'IBM Plex Mono',monospace;color:#f2c46d">↕ drag · sorts on release</span>
+        </div>
+        <div style="display:flex;gap:10px">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8fb3ab;height:320px;margin-top:22px;text-align:right;width:24px">
+            <span>20</span><span>15</span><span>10</span><span>5</span><span>0</span>
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+            <div style="position:relative;height:320px;margin-top:22px">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+                <div style="border-top:1px dashed rgba(166,241,213,.12)"></div>
+                <div style="border-top:1px dashed rgba(166,241,213,.12)"></div>
+                <div style="border-top:1px dashed rgba(166,241,213,.12)"></div>
+                <div style="border-top:1px dashed rgba(166,241,213,.12)"></div>
+                <div style="border-top:1px solid rgba(166,241,213,.25)"></div>
+              </div>
+              <div style="position:absolute;left:0;bottom:0;width:{{ vBoxW }};height:{{ vBoxH }};background:rgba(242,196,109,.08);border:1px solid rgba(242,196,109,.5);border-bottom:0;border-radius:4px 4px 0 0;pointer-events:none;transition:all .45s cubic-bezier(.2,.8,.2,1)"></div>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none">
+                <polyline points="{{ diagPts }}" fill="none" stroke="#f2c46d" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></polyline>
+              </svg>
+              <div ref="{{ vRef }}" style="position:absolute;inset:0;display:flex;gap:10px">
+                <sc-for list="{{ vBars }}" as="b" hint-placeholder-count="8">
+                  <div onPointerDown="{{ b.onDown }}" style="flex:1;position:relative;cursor:ns-resize;touch-action:none;user-select:none">
+                    <div style="position:absolute;left:0;right:0;bottom:{{ b.labelBottom }};text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#eaf6f1">{{ b.txt }}</div>
+                    <div style="position:absolute;left:0;right:0;bottom:0;height:{{ b.h }};background:{{ b.color }};border-radius:6px 6px 2px 2px;transition:{{ b.tr }}"></div>
+                    <div style="position:absolute;left:50%;bottom:{{ b.dot }};width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;border:2px solid #f2c46d;background:#10363a;box-sizing:border-box;pointer-events:none"></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px">
+              <sc-for list="{{ vBars }}" as="b" hint-placeholder-count="8">
+                <div style="flex:1;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8fb3ab">k={{ b.k }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#8fb3ab;line-height:1.5">Only loaded rows contribute; more papers may increase V. It can decrease as publications age. Not field- or career-length-normalized and not a measure of correctness.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="independence" data-screen-label="Independence" style="max-width:1240px;margin:0 auto;padding:96px 24px 40px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 48px;align-items:end;margin-bottom:36px">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#a6f1d5">03 — CITATION INDEPENDENCE</div>
+        <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.015em;margin:14px 0 0">Who is citing <span style="font-style:italic">whom?</span></h2>
+      </div>
+      <p style="margin:0;color:#c6dfd8;font-size:17px;line-height:1.6;max-width:520px;text-wrap:pretty">Compare available author names. Inspect the captured evidence. Strict independence is separate.</p>
+    </div>
+    <div style="background:#10363a;border:1px solid rgba(166,241,213,.16);border-radius:22px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;align-items:center">
+      <div style="position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto">
+        <svg viewBox="0 0 160 160" style="width:100%;height:100%;transform:rotate(-90deg)">
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#153f42" stroke-width="18"></circle>
+          <sc-for list="{{ segs }}" as="s" hint-placeholder-count="5">
+            <circle cx="80" cy="80" r="60" fill="none" stroke="{{ s.color }}" stroke-width="{{ s.sw }}" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.off }}" opacity="{{ s.op }}" style="transition:all .25s"></circle>
+          </sc-for>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:clamp(30px,4vw,40px);font-weight:500">{{ donutPct }}</div>
+          <div style="font-size:12px;color:#a9c9c1;max-width:120px">{{ donutLabel }}</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ segs }}" as="s" hint-placeholder-count="5">
+            <div onMouseEnter="{{ s.onEnter }}" onMouseLeave="{{ s.onLeave }}" style="display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(166,241,213,.1);cursor:default;opacity:{{ s.rowOp }};transition:opacity .2s">
+              <span style="width:12px;height:12px;border-radius:50%;background:{{ s.color }}"></span>
+              <span style="font-size:15px">{{ s.label }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:15px">{{ s.n }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <div style="background:#153f42;border-radius:12px;padding:14px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:22px">0</div>
+            <div style="font-size:12px;color:#c6dfd8;margin-top:4px">Independent V-index</div>
+            <div style="font-size:11px;color:#8fb3ab">Captured subset only</div>
+          </div>
+          <div style="background:#153f42;border-radius:12px;padding:14px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:22px">1.33×</div>
+            <div style="font-size:12px;color:#c6dfd8;margin-top:4px">Independent CMI</div>
+            <div style="font-size:11px;color:#8fb3ab">Captured, completed years</div>
+          </div>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#a9c9c1;text-wrap:pretty">The name-overlap chart uses available names, including partial lists; no visible match does not establish independence. Strict independence estimates are separate. 8 captured relationships · synthetic fixture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="scholar" data-screen-label="In Scholar" style="max-width:1240px;margin:0 auto;padding:96px 24px 40px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 48px;align-items:end;margin-bottom:36px">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#a6f1d5">04 — INSIDE GOOGLE SCHOLAR</div>
+        <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.015em;margin:14px 0 0">Right above the <span style="font-style:italic">publications.</span></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:15px;color:#c6dfd8;line-height:1.45">
+        <div style="display:flex;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;color:#a6f1d5">1</span>Open a public Scholar author profile.</div>
+        <div style="display:flex;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;color:#a6f1d5">2</span>The dashboard appears above the publications.</div>
+        <div style="display:flex;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;color:#a6f1d5">3</span>Show more loads additional rows.</div>
+        <div style="display:flex;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;color:#a6f1d5">4</span>Open Citation Dynamics, Methodology or Independence.</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+      <figure style="margin:0">
+        <div style="position:relative;aspect-ratio:760/720;overflow:hidden;border-radius:18px;border:1px solid rgba(166,241,213,.16);background:#133a3c">
+          <img src="assets/shot-dashboard.png" alt="VERITAS impact dashboard with V-index, CMI and acceleration spectrum" style="position:absolute;width:168.42%;left:-67.1%;top:-5.56%;display:block">
+        </div>
+        <figcaption style="margin-top:12px;font-size:14px;color:#c6dfd8"><span style="font-weight:600;color:#eaf6f1">Impact dashboard</span> · V-index, CMI, acceleration</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div style="position:relative;aspect-ratio:760/720;overflow:hidden;border-radius:18px;border:1px solid rgba(166,241,213,.16);background:#133a3c">
+          <img src="assets/shot-overlap.png" alt="Citation name overlap chart" style="position:absolute;width:168.42%;left:-67.1%;top:-5.56%;display:block">
+        </div>
+        <figcaption style="margin-top:12px;font-size:14px;color:#c6dfd8"><span style="font-weight:600;color:#eaf6f1">Citation independence</span> · name overlap</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div style="position:relative;aspect-ratio:760/720;overflow:hidden;border-radius:18px;border:1px solid rgba(166,241,213,.16);background:#133a3c">
+          <img src="assets/shot-trajectory.png" alt="Captured citation trajectory chart" style="position:absolute;width:168.42%;left:-67.1%;top:-5.56%;display:block">
+        </div>
+        <figcaption style="margin-top:12px;font-size:14px;color:#c6dfd8"><span style="font-weight:600;color:#eaf6f1">Citation trajectory</span> · captured series, trendlines</figcaption>
+      </figure>
+    </div>
+    <div style="margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#8fb3ab">SCREENSHOTS FROM SYNTHETIC FIXTURE RUNS · DEMO DATA</div>
+  </section>
+
+  <section id="data" data-screen-label="Data" style="max-width:1240px;margin:0 auto;padding:96px 24px 40px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#a6f1d5">05 — DATA &amp; PERMISSIONS</div>
+        <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.015em;margin:0">The core analysis is performed <span style="font-style:italic">locally.</span></h2>
+        <p style="margin:0;color:#c6dfd8;font-size:17px;line-height:1.6;text-wrap:pretty">Optional API requests send scholarly identifiers and search parameters, along with your API key, directly to SerpApi. API use is governed by your own provider account and its terms. The core dashboard works without an API key.</p>
+        <p style="margin:0;color:#a9c9c1;font-size:14px;line-height:1.6;text-wrap:pretty">Mathematical methodology and JSON export are built in for further inspection.</p>
+        <a href="{{ privacyUrl }}" style="align-self:flex-start;border:1px solid rgba(166,241,213,.35);color:#eaf6f1;padding:12px 20px;border-radius:999px;font-weight:500;font-size:15px" style-hover="border-color:#a6f1d5;color:#a6f1d5">Read the privacy policy →</a>
+      </div>
+      <div style="background:#081d1f;border:1px solid rgba(166,241,213,.16);border-radius:18px;overflow:hidden;font-family:'IBM Plex Mono',monospace">
+        <div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(166,241,213,.1);font-size:12px;color:#8fb3ab"><span>manifest.json</span><span>MV3 · 0.12.2</span></div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ perms }}" as="p" hint-placeholder-count="5">
+            <div style="padding:16px 20px;border-bottom:1px solid rgba(166,241,213,.08);display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><span style="color:#a6f1d5;font-size:14px">{{ p.key }}</span><span style="font-size:11px;color:#f2c46d">{{ p.tag }}</span></div>
+              <div style="font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.5;color:#c6dfd8">{{ p.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits" data-screen-label="Limits" style="max-width:1240px;margin:0 auto;padding:96px 24px 96px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#a6f1d5">06 — LIMITS</div>
+    <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.015em;margin:14px 0 36px;max-width:900px">Descriptive indicators, <span style="font-style:italic">not verdicts.</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid rgba(166,241,213,.16)">
+      <sc-for list="{{ limits }}" as="l" hint-placeholder-count="6">
+        <div style="padding:22px 24px 26px 0;border-bottom:1px solid rgba(166,241,213,.1);display:flex;gap:16px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f2c46d;padding-top:3px">{{ l.n }}</span>
+          <span style="font-size:16px;line-height:1.5;color:#c6dfd8;text-wrap:pretty">{{ l.t }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer id="install" style="border-top:1px solid rgba(166,241,213,.12);background:#081d1f">
+    <div style="max-width:1240px;margin:0 auto;padding:88px 24px 40px;display:flex;flex-direction:column;gap:56px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:end">
+        <div>
+          <img src="assets/icon-128.png" alt="VERITAS" style="width:72px;height:72px;border-radius:16px;display:block">
+          <div style="font-family:'Instrument Serif',serif;font-size:clamp(44px,6vw,80px);line-height:.95;margin-top:28px">VERITAS — Impact Lab</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#a9c9c1;margin-top:12px">v0.12.2 · Education · Free · This extension is for beta testing.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <a href="{{ installUrl }}" style="background:#a6f1d5;color:#0b2527;padding:16px 26px;border-radius:999px;font-weight:600;font-size:17px" style-hover="background:#d4fbec">Add to Chrome · Beta</a>
+          <div style="font-size:13px;color:#a9c9c1;max-width:420px;line-height:1.5">Free extension; optional third-party API usage may incur separate costs.</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(166,241,213,.1);font-size:13px;color:#8fb3ab;line-height:1.5">
+        <span style="display:flex;gap:20px;flex-wrap:wrap"><span>Created by Afshin Khadangi — <a href="https://afshin.xyz" target="_blank" rel="noopener">afshin.xyz</a></span><a href="{{ privacyUrl }}">Privacy Policy</a></span>
+        <span style="max-width:560px">VERITAS is an independent project and is not affiliated with or endorsed by Google or SerpApi.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;installUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#install&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;privacyUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Privacy Policy.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;heroAutoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startPreset&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Accelerating&quot;,&quot;Steady&quot;,&quot;Cooling&quot;],&quot;default&quot;:&quot;Accelerating&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  PRESETS = {
+    Accelerating: [60, 85, 100, 150, 240],
+    Steady: [140, 150, 145, 155, 150],
+    Cooling: [260, 240, 190, 150, 110]
+  };
+  YEARS = [2021, 2022, 2023, 2024, 2025];
+  MMAX = 300;
+  VMAX = 20;
+  mRef = React.createRef();
+  vRef = React.createRef();
+  state = {
+    preset: this.props.startPreset || 'Accelerating',
+    m: (this.PRESETS[this.props.startPreset] || this.PRESETS.Accelerating).slice(),
+    v: [18, 12, 7, 5, 4, 2, 1.5, 0.6],
+    drag: null, touched: false, hover: null
+  };
+
+  componentDidMount() {
+    this.onMove = e => { const d = this.state.drag; if (d) this.update(d.kind, d.i, e.clientY); };
+    this.onUp = () => {
+      const d = this.state.drag; if (!d) return;
+      if (d.kind === 'v') this.setState(s => ({ drag: null, v: s.v.slice().sort((a, b) => b - a) }));
+      else this.setState({ drag: null });
+    };
+    window.addEventListener('pointermove', this.onMove);
+    window.addEventListener('pointerup', this.onUp);
+    if (this.props.heroAutoplay ?? true) {
+      const names = Object.keys(this.PRESETS);
+      this.timer = setInterval(() => {
+        if (this.state.touched || this.state.drag) return;
+        const n = names[(names.indexOf(this.state.preset) + 1) % names.length];
+        this.setState({ preset: n, m: this.PRESETS[n].slice() });
+      }, 3600);
+    }
+  }
+  componentWillUnmount() {
+    window.removeEventListener('pointermove', this.onMove);
+    window.removeEventListener('pointerup', this.onUp);
+    clearInterval(this.timer);
+  }
+  start(kind, i, e) {
+    e.preventDefault();
+    this.setState({ drag: { kind, i }, touched: true, preset: kind === 'm' ? null : this.state.preset });
+    this.update(kind, i, e.clientY);
+  }
+  update(kind, i, y) {
+    const el = (kind === 'm' ? this.mRef : this.vRef).current; if (!el) return;
+    const r = el.getBoundingClientRect();
+    const max = kind === 'm' ? this.MMAX : this.VMAX;
+    let val = Math.max(0, Math.min(max, (r.bottom - y) / r.height * max));
+    val = kind === 'm' ? Math.round(val) : Math.round(val * 10) / 10;
+    this.setState(s => { const a = s[kind].slice(); a[i] = val; return { [kind]: a }; });
+  }
+  sign(x, d) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d); }
+
+  renderVals() {
+    const { m, v, drag, hover } = this.state;
+    const tr = drag ? 'none' : 'all .6s cubic-bezier(.2,.8,.2,1)';
+    const B = (m[3] + m[2]) / 2;
+    const cmi = (m[4] + 5) / (B + 5);
+    const growth = m[3] > 0 ? (m[4] - m[3]) / m[3] * 100 : null;
+    const accs = [
+      { label: 'Annual', sub: '2024–2025 · 2 years', val: m[4] - m[3] },
+      { label: '3-year', sub: '2023–2025 · 3 years', val: (m[4] - m[2]) / 2 },
+      { label: '5-year', sub: '2021–2025 · 5 years', val: (m[4] - m[0]) / 4 }
+    ];
+    const maxAbs = Math.max(1, ...accs.map(a => Math.abs(a.val)));
+    const mBars = m.map((val, i) => ({
+      year: this.YEARS[i], val,
+      h: (val / this.MMAX * 100) + '%',
+      labelBottom: `calc(${val / this.MMAX * 100}% + 8px)`,
+      color: i === 4 ? '#a6f1d5' : (i === 2 || i === 3) ? '#9db4ee' : '#3f6f6a',
+      tr, onDown: e => this.start('m', i, e)
+    }));
+
+    const n = v.length;
+    const sorted = v.slice().sort((a, b) => b - a);
+    let V = 0; for (let k = 1; k <= n; k++) if (sorted[k - 1] >= k) V = k;
+    const order = v.map((r, i) => [r, i]).sort((a, b) => b[0] - a[0]);
+    const rank = []; order.forEach(([, i], k) => { rank[i] = k; });
+    const nextCount = v.filter(r => r >= V + 1).length;
+    const vBars = v.map((r, i) => ({
+      k: i + 1, txt: r.toFixed(1),
+      h: (r / this.VMAX * 100) + '%',
+      labelBottom: `calc(${r / this.VMAX * 100}% + 6px)`,
+      dot: ((i + 1) / this.VMAX * 100) + '%',
+      color: rank[i] < V ? '#a6f1d5' : '#3f6f6a',
+      tr: drag && drag.kind === 'v' ? 'none' : 'height .45s cubic-bezier(.2,.8,.2,1)',
+      onDown: e => this.start('v', i, e)
+    }));
+    const diagPts = v.map((_, i) => `${(i + 0.5) / n * 100},${100 - (i + 1) / this.VMAX * 100}`).join(' ');
+    const gapW = 10 * (n - 1) / n;
+
+    const segData = [
+      ['No visible name match', 5, '#2a9d80'],
+      ['Possible direct self · name match', 1, '#c98bb0'],
+      ['Possible coauthor · name match', 1, '#d9a75a'],
+      ['Observed collaborator · name match (any year)', 1, '#8aa3dc'],
+      ['No usable names', 0, '#9aa9a6']
+    ];
+    const total = segData.reduce((a, s) => a + s[1], 0);
+    const C = 2 * Math.PI * 60;
+    let acc = 0;
+    const segs = segData.map(([label, cnt, color], i) => {
+      const len = cnt / total * C;
+      const gap = cnt ? Math.min(2, len) : 0;
+      const seg = {
+        label, n: cnt, color,
+        dash: `${Math.max(0, len - gap)} ${C}`, off: -acc,
+        sw: hover === i ? 24 : 18,
+        op: hover === null || hover === i ? 1 : 0.3,
+        rowOp: hover === null || hover === i ? 1 : 0.45,
+        onEnter: () => this.setState({ hover: i }),
+        onLeave: () => this.setState({ hover: null })
+      };
+      acc += len; return seg;
+    });
+    const hi = hover === null ? 0 : hover;
+
+    const presets = Object.keys(this.PRESETS).map(name => ({
+      name,
+      bg: this.state.preset === name ? '#a6f1d5' : 'transparent',
+      fg: this.state.preset === name ? '#0b2527' : '#c6dfd8',
+      onClick: () => this.setState({ preset: name, touched: true, m: this.PRESETS[name].slice() })
+    }));
+
+    return {
+      installUrl: this.props.installUrl || '#install',
+      privacyUrl: this.props.privacyUrl || 'Privacy Policy.dc.html',
+      mRef: this.mRef, vRef: this.vRef,
+      cmiTxt: cmi.toFixed(2) + '×',
+      velTxt: String(m[4]),
+      growthTxt: growth === null ? '—' : this.sign(growth, 1) + '%',
+      accTxt: this.sign(m[4] - m[3], 1),
+      c0: m[4], c1: m[3], c2: m[2], bTxt: (Math.round(B * 10) / 10).toString(),
+      mBars, presets,
+      spectrum: accs.map(a => ({
+        ...a, txt: this.sign(a.val, 1), tr,
+        posW: a.val > 0 ? (a.val / maxAbs * 100) + '%' : '0%',
+        negW: a.val < 0 ? (-a.val / maxAbs * 100) + '%' : '0%'
+      })),
+      vVal: V, vBars, diagPts,
+      vBoxW: V ? `calc(${V / n * 100}% + ${10 * (V - 1) - 10 * V * (n - 1) / n}px)` : '0px',
+      vBoxH: (V / this.VMAX * 100) + '%',
+      vLine1: V === 1 ? '1 paper earns at least 1 citation/year.' : `${V} papers earn at least ${V} citations/year.`,
+      vLine2: V >= n ? 'Every loaded paper counts. More papers may increase V.' : `To reach V = ${V + 1}, ${V + 1} papers need ≥ ${V + 1} citations/year. Currently ${nextCount}.`,
+      segs,
+      donutPct: (segData[hi][1] / total * 100).toFixed(1) + '%',
+      donutLabel: hover === null ? 'No match' : segData[hi][0],
+      perms: [
+        { key: 'storage', tag: 'permission', desc: 'Stores user preferences, snapshots, selected scholarly citation records, author variants and analysis results locally, so the dashboard can be restored across sessions.' },
+        { key: 'unlimitedStorage', tag: 'permission', desc: 'Retains potentially large user-selected citation evidence datasets, bibliographic metadata and API cache in local extension storage and IndexedDB.' },
+        { key: 'scholar.google.com/citations*  /scholar*', tag: 'content scripts', desc: 'Reads the scholarly profile, publication or citing-result content needed to render the research analytics and capture selected evidence. No unrelated websites are accessed.' },
+        { key: 'serpapi.com/*', tag: 'optional · your own key', desc: 'Requested only when you supply your own key and grant permission: account balance and user-authorized Google Scholar citation search and bibliography requests.' },
+        { key: 'remote code', tag: 'none', desc: 'JavaScript is packaged; SerpApi JSON is treated as data, not executable logic.' }
+      ],
+      limits: [
+        'Citation relationships may include different versions of the same work.',
+        'Metadata can be incomplete, and name matches can be ambiguous.',
+        'Author aliases may be missed; incomplete author lists affect classification.',
+        'Only loaded rows contribute. Indices are not field- or career-length-normalized.',
+        'No visible name match does not establish independence.',
+        'Not evidence of research misconduct or a substitute for expert assessment.'
+      ].map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t }))
+    };
+  }
+}
+</script>
+</body>
+</html>
