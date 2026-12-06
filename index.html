@@ -37,7 +37,7 @@ a:hover{color:#d4fbec}
         <a href="#independence" style="color:#c6dfd8">Independence</a>
         <a href="#scholar" style="color:#c6dfd8">In Scholar</a>
         <a href="#data" style="color:#c6dfd8">Data</a>
-        <a href="{{ privacyUrl }}" style="color:#c6dfd8">Privacy</a>
+        <a href="/privacy/" style="color:#c6dfd8">Privacy</a>
         <a href="{{ installUrl }}" style="background:#a6f1d5;color:#0b2527;padding:9px 16px;border-radius:999px;font-weight:600" style-hover="background:#d4fbec">Add to Chrome · Beta</a>
       </div>
     </div>
@@ -326,7 +326,7 @@ a:hover{color:#d4fbec}
         <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.015em;margin:0">The core analysis is performed <span style="font-style:italic">locally.</span></h2>
         <p style="margin:0;color:#c6dfd8;font-size:17px;line-height:1.6;text-wrap:pretty">Optional API requests send scholarly identifiers and search parameters, along with your API key, directly to SerpApi. API use is governed by your own provider account and its terms. The core dashboard works without an API key.</p>
         <p style="margin:0;color:#a9c9c1;font-size:14px;line-height:1.6;text-wrap:pretty">Mathematical methodology and JSON export are built in for further inspection.</p>
-        <a href="{{ privacyUrl }}" style="align-self:flex-start;border:1px solid rgba(166,241,213,.35);color:#eaf6f1;padding:12px 20px;border-radius:999px;font-weight:500;font-size:15px" style-hover="border-color:#a6f1d5;color:#a6f1d5">Read the privacy policy →</a>
+        <a href="/privacy/" style="align-self:flex-start;border:1px solid rgba(166,241,213,.35);color:#eaf6f1;padding:12px 20px;border-radius:999px;font-weight:500;font-size:15px" style-hover="border-color:#a6f1d5;color:#a6f1d5">Read the privacy policy →</a>
       </div>
       <div style="background:#081d1f;border:1px solid rgba(166,241,213,.16);border-radius:18px;overflow:hidden;font-family:'IBM Plex Mono',monospace">
         <div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(166,241,213,.1);font-size:12px;color:#8fb3ab"><span>manifest.json</span><span>MV3 · 0.12.2</span></div>
@@ -369,14 +369,14 @@ a:hover{color:#d4fbec}
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(166,241,213,.1);font-size:13px;color:#8fb3ab;line-height:1.5">
-        <span style="display:flex;gap:20px;flex-wrap:wrap"><span>Created by Afshin Khadangi — <a href="https://afshin.xyz" target="_blank" rel="noopener">afshin.xyz</a></span><a href="{{ privacyUrl }}">Privacy Policy</a></span>
+        <span style="display:flex;gap:20px;flex-wrap:wrap"><span>Created by Afshin Khadangi — <a href="https://afshin.xyz" target="_blank" rel="noopener">afshin.xyz</a></span><a href="/privacy/">Privacy Policy</a></span>
         <span style="max-width:560px">VERITAS is an independent project and is not affiliated with or endorsed by Google or SerpApi.</span>
       </div>
     </div>
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;installUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#install&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;privacyUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Privacy Policy.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;heroAutoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startPreset&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Accelerating&quot;,&quot;Steady&quot;,&quot;Cooling&quot;],&quot;default&quot;:&quot;Accelerating&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;installUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#install&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;privacyUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;/privacy/&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;heroAutoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startPreset&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Accelerating&quot;,&quot;Steady&quot;,&quot;Cooling&quot;],&quot;default&quot;:&quot;Accelerating&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   PRESETS = {
     Accelerating: [60, 85, 100, 150, 240],
@@ -506,7 +506,7 @@ class Component extends DCLogic {
 
     return {
       installUrl: this.props.installUrl || '#install',
-      privacyUrl: this.props.privacyUrl || 'Privacy Policy.dc.html',
+      privacyUrl: this.props.privacyUrl || '/privacy/',
       mRef: this.mRef, vRef: this.vRef,
       cmiTxt: cmi.toFixed(2) + '×',
       velTxt: String(m[4]),
